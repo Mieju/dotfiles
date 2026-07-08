@@ -77,3 +77,5 @@ source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # PATHs, and env — different on Mac vs Linux. The [[ -f ]] guard
 # means the home Linux box just skips it silently.
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+fastfetch -c ~/.config/fastfetch/minimal.jsonc
