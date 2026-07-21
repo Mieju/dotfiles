@@ -24,6 +24,10 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select	# arrow-key selectable menu
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' # case-insensitive match
 
+# ---- Default Editors --------------------------------------
+export EDITOR="nvim"
+export VISUAL="nvim"
+
 # ---- Aliases ----------------------------------------------
 alias g='git'
 alias ls='eza'
@@ -32,6 +36,7 @@ alias tree='eza --tree'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias cat='bat --paging=never'
+alias v='nvim'
 
 # ---- Functions -------------------------------------------
 extract() {
@@ -44,6 +49,14 @@ extract() {
     *.zip) 		unzip "$1" ;;
     *) echo "don't know how to extract '$1'" ;;
   esac
+}
+
+function y() {
+      local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+      yazi "$@" --cwd-file="$tmp"
+      IFS= read -r -d '' cwd < "$tmp"
+      [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+      rm -f -- "$tmp"
 }
 
 # ---- Keybinds --------------------------------------------
